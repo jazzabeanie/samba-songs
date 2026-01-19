@@ -1,12 +1,14 @@
 # Samba Lyrics Analyzer
 
-This project contains a Python script to analyze song lyrics. It finds all the unique words in a song's lyrics and lists them in order from most frequent to least frequent.
+This project contains a Python script to analyze song lyrics, extract vocabulary, and add it to an Anki deck for learning.
 
 ## Setup
 
 ### Prerequisites
 
 *   [Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html) installed.
+*   [Anki](https://apps.ankiweb.net/) installed and running.
+*   [AnkiConnect](https://ankiweb.net/shared/info/2055492159) add-on installed in Anki.
 
 ### Instructions
 
@@ -19,20 +21,29 @@ This project contains a Python script to analyze song lyrics. It finds all the u
     conda activate ./conda-env
     ```
 
-2.  **Run the script:**
+2.  **Install Python libraries:**
 
-    To analyze the lyrics, run the `process_lyrics.py` script.
+    Install the required Python libraries using pip.
+
+    ```bash
+    pip install py-ankiconnect mlconjug3 scikit-learn==1.3.0 numpy==1.26.4
+    ```
+
+3.  **Run the script:**
+
+    To analyze the lyrics and add words to Anki, run the `process_lyrics.py` script. **Make sure Anki is running with the AnkiConnect add-on enabled.**
 
     ```bash
     python process_lyrics.py
     ```
 
-    The script will automatically find any new song directories in the `songs` folder, analyze the `lyrics.txt` file, and create a `words.txt` file with the results.
+    The script will:
+    - Connect to Anki and create a new deck called "Portuguese Vocabulary" if it doesn't exist.
+    - Loop through each song folder in the `songs` directory.
+    - Read the `words.txt` file for each song.
+    - For each word, determine if it's a verb and find the infinitive.
+    - Add the word to the "Portuguese Vocabulary" deck, skipping duplicates.
 
 ## How it Works
 
-The script `process_lyrics.py` searches for subdirectories within the `songs` directory. For each subdirectory, it checks for a `lyrics.txt` file. If `lyrics.txt` is found and a `words.txt` file does not already exist, the script will:
-
-1.  Read the `lyrics.txt` file.
-2.  Count the occurrences of each word.
-3.  Create a `words.txt` file containing the unique words, ordered by frequency (most common first).
+The script `process_lyrics.py` searches for subdirectories within the `songs` directory. For each subdirectory, it reads the `words.txt` file and processes each word. It uses the `mlconjug3` library to identify Portuguese verbs and find their infinitive form. The script then connects to a running Anki instance via the AnkiConnect add-on and adds new words to a specified deck. This allows you to easily create flashcards from the vocabulary in the songs you are listening to.
